@@ -53,3 +53,30 @@ export function cancelAppointment(appointmentId, token) {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
 }
+
+export function getMyDoctorProfile(token) {
+  return request("/doctors/me", {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+}
+
+export function updateDoctorAvailability(doctorId, isAvailable, token) {
+  return request(`/doctors/${doctorId}`, {
+    method: "PATCH",
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: JSON.stringify({ isAvailable }),
+  });
+}
+
+export function getDoctorAppointments(token) {
+  return request("/appointments/doctor", {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+}
+
+export function updateAppointmentStatus(appointmentId, token) {
+  return request(`/appointments/${appointmentId}/status`, {
+    method: "PATCH",
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+}
