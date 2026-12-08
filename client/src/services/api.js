@@ -1,19 +1,22 @@
-const API_BASE = "/api/v1";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE = `${BASE_URL}/api/v1`;
 
 async function request(endpoint, options = {}) {
   const response = await fetch(`${API_BASE}${endpoint}`, {
+    ...options,
     headers: {
       "Content-Type": "application/json",
       ...options.headers,
     },
-    ...options,
   });
 
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
     const message = data?.message || `Request failed with status ${response.status}`;
-    throw new Error(message);
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
   }
 
   return data;
